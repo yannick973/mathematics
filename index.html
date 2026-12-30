@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portail personnel de ressources mathématiques : cours, exercices, outils et chaînes YouTube.">
+<title>Yannick - mon portail de maths</title>
+<style>
+:root{
+  --bg:#f4f6fb;--surface:#fff;--ink:#17243b;--muted:#66738a;
+  --blue:#315eea;--blue-soft:#edf1ff;--line:#e4e9f1;
+  --shadow:0 10px 28px rgba(23,36,59,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+.hero{padding:58px max(6vw,22px) 48px;background:linear-gradient(125deg,#142443,#263f70 65%,#4b4d91);color:#fff}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.73rem;font-weight:800;color:#c5d2ff}
+h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.08;margin:12px 0}
+.hero p{max-width:720px;color:#e0e7f8;margin:0}
+main{max-width:1180px;margin:auto;padding:28px 22px 64px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.search{flex:1;min-width:240px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;outline:none}
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315eea18}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700;color:var(--ink)}
+.filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 14px}
+.intro h2{margin:0;font-size:1.45rem}
+.intro p{margin:4px 0 0;color:var(--muted)}
+.count{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px;display:flex;flex-direction:column;min-height:270px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(23,36,59,.1)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);font-size:1.25rem;font-weight:800;flex:none}
+.card.video .icon{background:#fff0f0;color:#d83b3b}
+.card.tool .icon{background:#e9f7f0;color:#168253}
+.tag{font-size:.72rem;padding:5px 9px;border-radius:99px;background:#eef2f8;color:#526078}
+.card h3{margin:15px 0 6px;font-size:1.08rem}
+.card p{color:var(--muted);font-size:.91rem;margin:0}
+.use{margin:13px 0 0;padding:11px 12px;background:#f6f8fc;border-left:3px solid var(--blue);border-radius:7px;font-size:.85rem}
+.video .use{border-color:#d83b3b}
+.tool .use{border-color:#168253}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 17px}
+.meta span{font-size:.73rem;color:#65728a;background:#f1f3f7;padding:4px 8px;border-radius:6px}
+.go{margin-top:auto;text-decoration:none;color:var(--blue);font-weight:800;font-size:.9rem}
+.go:hover{text-decoration:underline}
+.empty{display:none;padding:22px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--muted)}
+.note{margin-top:24px;padding:15px 17px;background:#fff;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:.87rem}
+footer{max-width:1180px;margin:auto;padding:0 22px 35px;color:#8993a5;font-size:.8rem}
+@media(max-width:600px){.hero{padding-top:42px}.intro{align-items:start;flex-direction:column}.count{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">Espace personnel · Mathématiques</div>
+  <h1>Yannick - mon portail de maths</h1>
+  <p>Un point d’entrée pour apprendre, s’entraîner, approfondir et explorer les mathématiques. Chaque ressource est accompagnée d’une indication sur son intérêt.</p>
+</header>
+
+<main>
+  <div class="toolbar">
+    <input id="search" class="search" type="search" placeholder="Rechercher : probabilités, cours, exercices, lycée…" aria-label="Rechercher une ressource">
+    <div class="filters" aria-label="Filtres">
+      <button class="filter active" data-filter="all">Tout</button>
+      <button class="filter" data-filter="sites">Sites</button>
+      <button class="filter" data-filter="video">YouTube</button>
+      <button class="filter" data-filter="tools">Outils</button>
+      <button class="filter" data-filter="cours">Cours</button>
+      <button class="filter" data-filter="exercices">Exercices</button>
+      <button class="filter" data-filter="decouverte">Découverte</button>
+      <button class="filter" data-filter="crpe">CRPE</button>
+      <button class="filter" data-filter="capes">CAPES</button>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="intro"><div><h2>Sites de cours et d’exercices</h2><p>Pour comprendre une notion, s’entraîner et progresser.</p></div><span class="count" id="count-sites"></span></div>
+    <div class="grid" id="sites">
+      <article class="card" data-kind="sites exercices" data-search="la merci seconde exercices méthodes difficulté progressive entraînement">
+        <div class="topline"><div class="icon">∑</div><span class="tag">Entraînement ciblé</span></div>
+        <h3>La Merci – Maths Seconde</h3>
+        <p>Une grande variété d’exercices, bien identifiés par méthode et organisés avec une difficulté croissante.</p>
+        <div class="use"><strong>À utiliser pour :</strong> travailler une méthode précise, puis consolider ses automatismes avec des exercices de difficulté progressive.</div>
+        <div class="meta"><span>Seconde</span><span>Méthodes</span><span>Progressivité</span></div>
+        <a class="go" href="https://lamerci-maths-2nde.jimdofree.com/" target="_blank" rel="noopener">Explorer le site ↗</a>
+      </article>
+
+      <article class="card" data-kind="sites cours exercices" data-search="math et ça mathetca cours structuré évaluations simples progressives application">
+        <div class="topline"><div class="icon">▤</div><span class="tag">Cours et application</span></div>
+        <h3>Math & Ça !</h3>
+        <p>Des cours structurés et des évaluations plutôt simples et progressives pour appliquer les connaissances fraîchement acquises.</p>
+        <div class="use"><strong>À utiliser pour :</strong> découvrir ou revoir un chapitre, puis vérifier rapidement que les notions sont comprises.</div>
+        <div class="meta"><span>Cours</span><span>Évaluations</span><span>Progressivité</span></div>
+        <a class="go" href="https://mathetca.fr/" target="_blank" rel="noopener">Explorer le site ↗</a>
+      </article>
+
+      <article class="card" data-kind="sites exercices" data-search="lycée adultes exercices devoirs questions variées niveau soutenu">
+        <div class="topline"><div class="icon">⌁</div><span class="tag">Approfondissement</span></div>
+        <h3>Lycée d’adultes</h3>
+        <p>Des exercices d’un niveau plus soutenu, avec de nombreux devoirs proposant des questions variées.</p>
+        <div class="use"><strong>À utiliser pour :</strong> passer des exercices d’application à des problèmes plus complets qui mobilisent plusieurs raisonnements.</div>
+        <div class="meta"><span>Lycée</span><span>Devoirs</span><span>Niveau soutenu</span></div>
+        <a class="go" href="https://www.lyceedadultes.fr/sitepedagogique/pages/math2S.html" target="_blank" rel="noopener">Explorer le site ↗</a>
+      </article>
+
+      <article class="card" data-kind="sites cours exercices" data-search="atlas jourdain cours clair exercices corrigés facile très difficile">
+        <div class="topline"><div class="icon">△</div><span class="tag">Du facile au très difficile</span></div>
+        <h3>ATLAS Jourdain</h3>
+        <p>Des cours clairs et des exercices corrigés couvrant un large éventail de difficultés.</p>
+        <div class="use"><strong>À utiliser pour :</strong> approfondir une notion, choisir un niveau d’exercice adapté et se confronter à des problèmes difficiles.</div>
+        <div class="meta"><span>Cours</span><span>Corrigés</span><span>Difficulté variable</span></div>
+        <a class="go" href="https://www.atlasjourdain.fr/" target="_blank" rel="noopener">Explorer le site ↗</a>
+      </article>
+
+      <article class="card" data-kind="sites cours exercices" data-search="maths et tiques yvan monka cours pédagogique exercices types difficulté simple moyenne">
+        <div class="topline"><div class="icon">π</div><span class="tag">Comprendre les notions</span></div>
+        <h3>Maths et Tiques</h3>
+        <p>Des cours exposés de façon pédagogique, accompagnés d’exercices types de difficulté simple ou moyenne.</p>
+        <div class="use"><strong>À utiliser pour :</strong> reprendre une explication, comprendre les étapes d’une méthode et s’entraîner sur des exercices classiques.</div>
+        <div class="meta"><span>Collège et lycée</span><span>Pédagogie</span><span>Exercices types</span></div>
+        <a class="go" href="https://maths-et-tiques.fr/" target="_blank" rel="noopener">Explorer le site ↗</a>
+      </article>
+
+      <article class="card" data-kind="sites exercices" data-search="mathalea math aléa coopmaths exercices générateur interactif aléatoires collège lycée">
+        <div class="topline"><div class="icon">✳</div><span class="tag">Exercices interactifs</span></div>
+        <h3>MathALÉA</h3>
+        <p>Une banque d’exercices interactifs, avec des énoncés renouvelables et des parcours d’entraînement.</p>
+        <div class="use"><strong>À utiliser pour :</strong> multiplier les essais sur une même compétence et s’entraîner avec des exercices variés.</div>
+        <div class="meta"><span>Collège et lycée</span><span>Interactif</span><span>Entraînement</span></div>
+        <a class="go" href="https://mathalea.fr/" target="_blank" rel="noopener">Explorer le site ↗</a>
+      </article>
+
+    </div>
+    <p class="empty" id="empty-sites">Aucun site ne correspond à cette recherche.</p>
+  </section>
+
+  <section class="section">
+    <div class="intro"><div><h2>Annales du bac</h2><p>Des sujets d’examen et des problèmes pour s’entraîner en conditions réelles.</p></div><span class="count" id="count-annales"></span></div>
+    <div class="grid" id="annales">
+      <article class="card" data-kind="annales exercices" data-search="apmep annales bac sujets examens problèmes brochures ressources pédagogiques">
+        <div class="topline"><div class="icon">▣</div><span class="tag">Annales et sujets</span></div>
+        <h3>APMEP</h3>
+        <p>L’Association des professeurs de mathématiques de l’enseignement public met à disposition des sujets, annales, brochures et ressources pédagogiques.</p>
+        <div class="use"><strong>À utiliser pour :</strong> retrouver des sujets du baccalauréat, travailler sur des problèmes complets et s’entraîner à mobiliser plusieurs notions.</div>
+        <div class="meta"><span>Baccalauréat</span><span>Annales</span><span>Problèmes</span></div>
+        <a class="go" href="https://www.apmep.fr/Annales-Terminale-Generale" target="_blank" rel="noopener">Consulter les annales ↗</a>
+      </article>
+    </div>
+    <p class="empty" id="empty-annales">Aucune ressource ne correspond à cette recherche.</p>
+  </section>
+
+  <section class="section">
+    <div class="intro"><div><h2>Outils mathématiques</h2><p>Explorer, représenter, calculer et expérimenter.</p></div><span class="count" id="count-tools"></span></div>
+    <div class="grid" id="tools">
+      <article class="card tool" data-kind="tools" data-search="geogebra géométrie dynamique fonctions graphiques algèbre visualisation">
+        <div class="topline"><div class="icon">◇</div><span class="tag">Géométrie et visualisation</span></div>
+        <h3>GeoGebra</h3>
+        <p>Un environnement de géométrie dynamique, de calcul et de représentation graphique.</p>
+        <div class="use"><strong>À utiliser pour :</strong> construire des figures, manipuler des objets géométriques et visualiser des fonctions.</div>
+        <div class="meta"><span>Géométrie</span><span>Fonctions</span><span>Algèbre</span></div>
+        <a class="go" href="https://www.geogebra.org/" target="_blank" rel="noopener">Ouvrir GeoGebra ↗</a>
+      </article>
+      <article class="card tool" data-kind="tools" data-search="desmos calculatrice graphique fonctions paramètres courbes">
+        <div class="topline"><div class="icon">⌁</div><span class="tag">Calculatrice graphique</span></div>
+        <h3>Desmos</h3>
+        <p>Une calculatrice graphique intuitive pour tracer et manipuler des fonctions.</p>
+        <div class="use"><strong>À utiliser pour :</strong> observer l’effet des paramètres, comparer des courbes et explorer graphiquement une situation.</div>
+        <div class="meta"><span>Fonctions</span><span>Graphiques</span><span>Exploration</span></div>
+        <a class="go" href="https://www.desmos.com/calculator?lang=fr" target="_blank" rel="noopener">Ouvrir Desmos ↗</a>
+      </article>
+      <article class="card tool" data-kind="tools" data-search="wolfram alpha calcul symbolique équations dérivées intégrales calcul">
+        <div class="topline"><div class="icon">W</div><span class="tag">Calcul symbolique</span></div>
+        <h3>Wolfram|Alpha</h3>
+        <p>Un moteur de calcul capable de traiter des expressions mathématiques et de fournir des résultats détaillés selon les requêtes.</p>
+        <div class="use"><strong>À utiliser pour :</strong> vérifier un calcul, explorer une expression ou contrôler un résultat. Il reste important de comprendre les étapes.</div>
+        <div class="meta"><span>Algèbre</span><span>Analyse</span><span>Calcul</span></div>
+        <a class="go" href="https://www.wolframalpha.com/" target="_blank" rel="noopener">Ouvrir Wolfram|Alpha ↗</a>
+      </article>
+    </div>
+    <p class="empty" id="empty-tools">Aucun outil ne correspond à cette recherche.</p>
+  </section>
+
+  <section class="section">
+    <div class="intro"><div><h2>Chaînes YouTube – apprendre et progresser</h2><p>Cours, méthodes, explications et exercices corrigés.</p></div><span class="count" id="count-learning"></span></div>
+    <div class="grid" id="learning">
+      <article class="card video" data-kind="video cours exercices" data-search="yvan monka maths et tiques cours méthodes exercices lycée">
+        <div class="topline"><div class="icon">▶</div><span class="tag">Cours et méthodes</span></div>
+        <h3>Yvan Monka – Maths et Tiques</h3>
+        <p>Des explications de cours, des méthodes et des exercices pour accompagner les apprentissages au lycée.</p>
+        <div class="use"><strong>À utiliser pour :</strong> revoir une notion, suivre une explication et reprendre les méthodes essentielles.</div>
+        <div class="meta"><span>Lycée</span><span>Cours</span><span>Exercices</span></div>
+        <a class="go" href="https://www.youtube.com/channel/UCaDqmzanCq4ZYhdEm0Df9Qg" target="_blank" rel="noopener">Voir la chaîne ↗</a>
+      </article>
+      <article class="card video" data-kind="video cours exercices" data-search="paramaths paramaths_off mathématiques cours exercices">
+        <div class="topline"><div class="icon">▶</div><span class="tag">Apprentissage</span></div>
+        <h3>Paramaths</h3>
+        <p>Une chaîne de mathématiques à consulter pour compléter les ressources de cours et d’entraînement du portail.</p>
+        <div class="use"><strong>À utiliser pour :</strong> découvrir ses vidéos et sélectionner les playlists correspondant aux chapitres étudiés.</div>
+        <div class="meta"><span>Mathématiques</span><span>Vidéos</span></div>
+        <a class="go" href="https://www.youtube.com/@Paramaths_off" target="_blank" rel="noopener">Voir la chaîne ↗</a>
+      </article>
+      <article class="card video" data-kind="video cours exercices" data-search="dibeos mathématiques vidéos cours exercices">
+        <div class="topline"><div class="icon">▶</div><span class="tag">Apprentissage</span></div>
+        <h3>Dibeos</h3>
+        <p>Une chaîne anglophone proposant des vidéos de mathématiques. Les explications et les contenus sont en anglais.</p>
+        <div class="use"><strong>À utiliser pour :</strong> travailler les mathématiques en anglais et découvrir d’autres façons de présenter les notions.</div>
+        <div class="meta"><span>Mathématiques</span><span>Vidéos</span></div>
+        <a class="go" href="https://www.youtube.com/@dibeos" target="_blank" rel="noopener">Voir la chaîne ↗</a>
+      </article>
+      <article class="card video" data-kind="video cours exercices" data-search="mathemax mathématiques révisions exercices lycée">
+        <div class="topline"><div class="icon">▶</div><span class="tag">Révisions et entraînement</span></div>
+        <h3>Mathemax</h3>
+        <p>Une chaîne de mathématiques destinée à accompagner les révisions et le travail des notions du programme.</p>
+        <div class="use"><strong>À utiliser pour :</strong> compléter les révisions par des vidéos et des exercices de mathématiques.</div>
+        <div class="meta"><span>Lycée</span><span>Révisions</span><span>Exercices</span></div>
+        <a class="go" href="https://www.youtube.com/channel/UCgy2HAvvCNvvJb7bpqpY9XQ" target="_blank" rel="noopener">Voir la chaîne ↗</a>
+      </article>
+      <article class="card video" data-kind="video cours exercices" data-search="jaicompris maths cours exercices corrigés collège lycée">
+        <div class="topline"><div class="icon">▶</div><span class="tag">Cours et exercices corrigés</span></div>
+        <h3>Jaicompris Maths</h3>
+        <p>Des vidéos organisées autour des notions et des exercices, utiles pour reprendre un chapitre pas à pas.</p>
+        <div class="use"><strong>À utiliser pour :</strong> revoir une méthode et suivre la résolution d’exercices corrigés.</div>
+        <div class="meta"><span>Collège</span><span>Lycée</span><span>Corrigés</span></div>
+        <a class="go" href="https://www.youtube.com/@jaicomprisMaths" target="_blank" rel="noopener">Voir la chaîne ↗</a>
+      </article>
+      <article class="card video" data-kind="video cours exercices" data-search="hedacademy mathématiques méthodes exercices lycée">
+        <div class="topline"><div class="icon">▶</div><span class="tag">Méthodes et exercices</span></div>
+        <h3>Hedacademy</h3>
+        <p>Des contenus vidéo pour travailler les mathématiques et accompagner la résolution d’exercices.</p>
+        <div class="use"><strong>À utiliser pour :</strong> compléter un cours et consolider les méthodes par la pratique.</div>
+        <div class="meta"><span>Lycée</span><span>Méthodes</span><span>Exercices</span></div>
+        <a class="go" href="https://www.youtube.com/@Hedacademy" target="_blank" rel="noopener">Voir la chaîne ↗</a>
+      </article>
+      
+    </div>
+    <p class="empty" id="empty-learning">Aucune chaîne ne correspond à cette recherche.</p>
+  </section>
+
+  <section class="section">
+    <div class="intro"><div><h2>Chaînes YouTube – découvrir les mathématiques</h2><p>Curiosités, vulgarisation, énigmes et idées mathématiques.</p></div><span class="count" id="count-discovery"></span></div>
+    <div class="grid" id="discovery">
+      <article class="card video" data-kind="video decouverte" data-search="micmaths mickael launay curiosités énigmes histoire vulgarisation mathématiques">
+        <div class="topline"><div class="icon">✦</div><span class="tag">Vulgarisation</span></div>
+        <h3>Micmaths</h3>
+        <p>Des curiosités, énigmes, paradoxes et explorations qui donnent envie de regarder les mathématiques autrement.</p>
+        <div class="use"><strong>À utiliser pour :</strong> développer sa culture mathématique et découvrir des idées inattendues.</div>
+        <div class="meta"><span>Découverte</span><span>Culture mathématique</span><span>Français</span></div>
+        <a class="go" href="https://www.youtube.com/@micmaths" target="_blank" rel="noopener">Voir la chaîne ↗</a>
+      </article>
+      <article class="card video" data-kind="video decouverte" data-search="numberphile curiosités problèmes mathématiques vulgarisation anglais">
+        <div class="topline"><div class="icon">✦</div><span class="tag">Mathématiques étonnantes</span></div>
+        <h3>Numberphile</h3>
+        <p>Des mathématiciens présentent des nombres, problèmes, conjectures et histoires mathématiques.</p>
+        <div class="use"><strong>À utiliser pour :</strong> explorer des sujets qui dépassent les exercices scolaires et découvrir la recherche mathématique. Chaîne en anglais.</div>
+        <div class="meta"><span>Découverte</span><span>Culture mathématique</span><span>Anglais</span></div>
+        <a class="go" href="https://www.youtube.com/@numberphile" target="_blank" rel="noopener">Voir la chaîne ↗</a>
+      </article>
+    </div>
+    <p class="empty" id="empty-discovery">Aucune chaîne ne correspond à cette recherche.</p>
+  </section>
+
+
+  <section class="section">
+    <div class="intro"><div><h2>Préparer le CRPE – Mathématiques</h2><p>Réviser les connaissances, s’entraîner sur des sujets et découvrir les enjeux didactiques du concours.</p></div><span class="count" id="count-crpe"></span></div>
+    <div class="grid" id="crpe">
+      <article class="card" data-kind="sites exercices crpe" data-search="mathsapiens crpe annales sujets corrigés concours professeur écoles">
+        <div class="topline"><div class="icon">🎓</div><span class="tag">Annales et corrections</span></div>
+        <h3>Mathsapiens – CRPE</h3>
+        <p>Une ressource pour retrouver des sujets de concours et des corrections détaillées afin de s’entraîner sur les notions mathématiques attendues.</p>
+        <div class="use"><strong>À utiliser pour :</strong> travailler sur des sujets de concours et comparer sa démarche à une correction.</div>
+        <div class="meta"><span>CRPE</span><span>Annales</span><span>Corrigés</span></div>
+        <a class="go" href="https://mathsapiens.fr/" target="_blank" rel="noopener">Explorer Mathsapiens ↗</a>
+      </article>
+      <article class="card" data-kind="sites cours exercices crpe" data-search="copirelem crpe didactique mathématiques ressources formation professeur écoles">
+        <div class="topline"><div class="icon">📚</div><span class="tag">Didactique et formation</span></div>
+        <h3>COPIRELEM</h3>
+        <p>La commission propose des ressources autour de l’enseignement des mathématiques à l’école, utiles pour réfléchir aux apprentissages et à la didactique.</p>
+        <div class="use"><strong>À utiliser pour :</strong> compléter la préparation disciplinaire par une réflexion sur l’enseignement des mathématiques.</div>
+        <div class="meta"><span>CRPE</span><span>Didactique</span><span>École primaire</span></div>
+        <a class="go" href="https://www.copirelem.fr/" target="_blank" rel="noopener">Consulter COPIRELEM ↗</a>
+      </article>
+      <article class="card" data-kind="sites exercices crpe" data-search="mathalea coopmaths exercices interactifs calcul fractions proportionnalité géométrie collège">
+        <div class="topline"><div class="icon">✏️</div><span class="tag">Entraînement interactif</span></div>
+        <h3>MathALÉA – CoopMaths</h3>
+        <p>Des exercices interactifs de mathématiques classés par niveau et par thème, avec des valeurs qui peuvent varier d’un entraînement à l’autre.</p>
+        <div class="use"><strong>À utiliser pour :</strong> renforcer les automatismes en calcul, fractions, proportionnalité et géométrie.</div>
+        <div class="meta"><span>CRPE</span><span>Exercices</span><span>Interactif</span></div>
+        <a class="go" href="https://mathalea.fr/" target="_blank" rel="noopener">S’entraîner sur MathALÉA ↗</a>
+      </article>
+      <article class="card" data-kind="sites cours exercices crpe" data-search="devenir enseignant ministère éducation nationale sujets rapports jury CRPE programme">
+        <div class="topline"><div class="icon">🏛️</div><span class="tag">Site officiel</span></div>
+        <h3>Devenir enseignant – CRPE</h3>
+        <p>Informations officielles sur le concours, les conditions d’inscription, les épreuves, les programmes, les sujets et les rapports de jury.</p>
+        <div class="use"><strong>À utiliser pour :</strong> vérifier les modalités et les attendus correspondant à la session préparée.</div>
+        <div class="meta"><span>CRPE</span><span>Officiel</span><span>Programmes</span></div>
+        <a class="go" href="https://www.devenirenseignant.gouv.fr/" target="_blank" rel="noopener">Consulter le site officiel ↗</a>
+      </article>
+    </div>
+    <p class="empty" id="empty-crpe">Aucune ressource CRPE ne correspond à cette recherche.</p>
+  </section>
+
+  <section class="section">
+    <div class="intro"><div><h2>Préparer le CAPES – Mathématiques</h2><p>Approfondir les mathématiques de niveau universitaire et préparer les épreuves écrites et orales.</p></div><span class="count" id="count-capes"></span></div>
+    <div class="grid" id="capes">
+      <article class="card" data-kind="sites exercices capes" data-search="mathsapiens capes annales sujets corrigés mathématiques concours">
+        <div class="topline"><div class="icon">📐</div><span class="tag">Annales et corrections</span></div>
+        <h3>Mathsapiens – CAPES</h3>
+        <p>Des sujets et corrections pour travailler les épreuves du concours et s’habituer à la rédaction mathématique attendue.</p>
+        <div class="use"><strong>À utiliser pour :</strong> s’entraîner sur des sujets de concours et analyser les méthodes de résolution.</div>
+        <div class="meta"><span>CAPES</span><span>Annales</span><span>Corrigés</span></div>
+        <a class="go" href="https://mathsapiens.fr/" target="_blank" rel="noopener">Explorer Mathsapiens ↗</a>
+      </article>
+      <article class="card" data-kind="sites cours exercices capes" data-search="exo7 cours exercices corrigés vidéos licence algèbre analyse probabilités géométrie">
+        <div class="topline"><div class="icon">∫</div><span class="tag">Cours universitaires</span></div>
+        <h3>Exo7</h3>
+        <p>Des cours, exercices corrigés et vidéos de mathématiques, notamment en algèbre, analyse, arithmétique, géométrie et probabilités.</p>
+        <div class="use"><strong>À utiliser pour :</strong> consolider les bases universitaires et approfondir les démonstrations.</div>
+        <div class="meta"><span>CAPES</span><span>Licence</span><span>Cours et exercices</span></div>
+        <a class="go" href="https://exo7.emath.fr/" target="_blank" rel="noopener">Accéder à Exo7 ↗</a>
+      </article>
+      <article class="card" data-kind="sites exercices capes" data-search="bibmath cours exercices corrigés mathématiques analyse algèbre arithmétique">
+        <div class="topline"><div class="icon">Σ</div><span class="tag">Cours et exercices</span></div>
+        <h3>Bibmath</h3>
+        <p>Une vaste collection de cours, méthodes et exercices corrigés couvrant de nombreux domaines des mathématiques.</p>
+        <div class="use"><strong>À utiliser pour :</strong> revoir une notion précise, s’exercer et compléter les cours universitaires.</div>
+        <div class="meta"><span>CAPES</span><span>Algèbre</span><span>Analyse</span></div>
+        <a class="go" href="https://www.bibmath.net/" target="_blank" rel="noopener">Consulter Bibmath ↗</a>
+      </article>
+      <article class="card" data-kind="sites cours exercices capes" data-search="enseignement devenir enseignant CAPES mathématiques programmes sujets rapports jury officiel">
+        <div class="topline"><div class="icon">🏛️</div><span class="tag">Site officiel</span></div>
+        <h3>Devenir enseignant – CAPES</h3>
+        <p>Les informations ministérielles sur les concours, les programmes, les sujets des sessions précédentes et les rapports de jury.</p>
+        <div class="use"><strong>À utiliser pour :</strong> vérifier les épreuves et les exigences officielles de la voie et de la session visées.</div>
+        <div class="meta"><span>CAPES</span><span>Officiel</span><span>Rapports de jury</span></div>
+        <a class="go" href="https://www.devenirenseignant.gouv.fr/" target="_blank" rel="noopener">Consulter le site officiel ↗</a>
+      </article>
+    </div>
+    <p class="empty" id="empty-capes">Aucune ressource CAPES ne correspond à cette recherche.</p>
+  </section>
+
+  <div class="note"><strong>Conseil d’utilisation:</strong> commence par le cours, passe aux exercices d’application, puis augmente progressivement la difficulté. Les outils comme GeoGebra et Desmos permettent ensuite de visualiser et d’expérimenter les notions.</div>
+</main>
+
+<footer>Portail personnel de mathématiques · Les ressources restent hébergées sur leurs sites et chaînes d’origine.</footer>
+
+<script>
+const search = document.getElementById('search');
+const buttons = [...document.querySelectorAll('.filter')];
+const groups = [
+  {id:'sites', count:'count-sites', empty:'empty-sites'},
+  {id:'annales', count:'count-annales', empty:'empty-annales'},
+  {id:'tools', count:'count-tools', empty:'empty-tools'},
+  {id:'learning', count:'count-learning', empty:'empty-learning'},
+  {id:'discovery', count:'count-discovery', empty:'empty-discovery'},
+  {id:'crpe', count:'count-crpe', empty:'empty-crpe'},
+  {id:'capes', count:'count-capes', empty:'empty-capes'}
+];
+let activeFilter = 'all';
+
+function update(){
+  const query = search.value.trim().toLocaleLowerCase('fr');
+  groups.forEach(group => {
+    const container = document.getElementById(group.id);
+    const cards = [...container.querySelectorAll('.card')];
+    let visible = 0;
+    cards.forEach(card => {
+      const kinds = card.dataset.kind.split(/\s+/);
+      const text = (card.dataset.search + ' ' + card.innerText).toLocaleLowerCase('fr');
+      const filterMatch = activeFilter === 'all' || kinds.includes(activeFilter);
+      const queryMatch = !query || text.includes(query);
+      const show = filterMatch && queryMatch;
+      card.style.display = show ? 'flex' : 'none';
+      if(show) visible++;
+    });
+    container.style.display = visible ? 'grid' : 'none';
+    document.getElementById(group.empty).style.display = visible ? 'none' : 'block';
+    document.getElementById(group.count).textContent = visible + (visible > 1 ? ' ressources' : ' ressource');
+    container.closest('.section').style.display = visible || (!query && activeFilter === 'all') ? 'block' : 'none';
+  });
+}
+search.addEventListener('input', update);
+buttons.forEach(button => button.addEventListener('click', () => {
+  activeFilter = button.dataset.filter;
+  buttons.forEach(item => item.classList.toggle('active', item === button));
+  update();
+}));
+update();
+</script>
+</body>
+</html>
